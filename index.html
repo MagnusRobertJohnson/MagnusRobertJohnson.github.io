@@ -108,7 +108,7 @@
         .app-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 24px; }
         .app { text-align: center; min-width: 0; }
         .app-logo { display: block; width: min(100%, 140px); aspect-ratio: 1; object-fit: cover; border-radius: 16px; margin: 0 auto; }
-        .app a { display: block; border-radius: 16px; }
+        .app > a { display: block; border-radius: 16px; }
         .app h3 { margin: 10px 0 2px; font-size: 1rem; }
         .app-status { color: var(--muted); font-size: 0.9rem; margin: 0; }
         .book-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
@@ -181,9 +181,14 @@
                     <p class="app-status">Web App</p>
                 </article>
                 <article class="app">
-                    <img class="app-logo" src="assets/heatwise-logo.png" alt="">
+                    <a id="heatwise-mobile-link" href="#heatwise-mobile-downloads" aria-label="HeatWise Mobile download options">
+                        <img class="app-logo" src="assets/heatwise-logo.png" alt="">
+                    </a>
                     <h3>HeatWise Mobile</h3>
-                    <p class="app-status">In development</p>
+                    <p class="app-status" id="heatwise-mobile-downloads">
+                        <a href="https://play.google.com/apps/internaltest/4701725037016342961">Google Play internal testing</a><br>
+                        iOS coming soon
+                    </p>
                 </article>
                 <article class="app">
                     <img class="app-logo" src="assets/shopref.jfif" alt="">
@@ -259,6 +264,12 @@
 
     <script src="lib/qrcode.js"></script>
     <script>
+        if (/Android/i.test(navigator.userAgent)) {
+            const mobileLink = document.getElementById('heatwise-mobile-link');
+            mobileLink.href = document.querySelector('#heatwise-mobile-downloads a').href;
+            mobileLink.setAttribute('aria-label', 'Get HeatWise Mobile on Google Play');
+        }
+
         // Wallet addresses live in wallet/Wallet Addresses.txt as "LABEL:" followed by the address on the next line.
         const WALLET_NAMES = { BTC: 'Bitcoin (BTC)', ETH: 'Ethereum (ETH)' };
         const WALLET_ICONS = { BTC: 'assets/bitcoin.svg', ETH: 'assets/ethereum.svg' };
