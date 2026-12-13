@@ -79,6 +79,9 @@
             padding: 8px;
             margin: 8px 0;
         }
+        .nft-links { margin: 12px 0; text-align: left; }
+        .nft-links h4 { margin: 0 0 4px; font-size: 0.95rem; }
+        .nft-links a { display: block; }
         .copy-btn { cursor: pointer; font-size: 0.9rem; padding: 7px 16px; font-family: inherit; }
         .tip-note { color: var(--muted); font-size: 0.9rem; margin-top: 0; }
         section {
@@ -313,6 +316,29 @@
             code.className = 'addr';
             code.textContent = address;
 
+            const content = [h, img, code];
+            if (symbol === 'ETH') {
+                const nftLinks = document.createElement('div');
+                nftLinks.className = 'nft-links';
+
+                const heading = document.createElement('h4');
+                heading.textContent = 'NFTs for sale';
+                nftLinks.appendChild(heading);
+
+                [
+                    ['RTS Algorithm Schematic', 'https://opensea.io/item/base/0x76cf942273eb49a7ad9381008b1481c30028293b/1?os_ref=MRJohnson10'],
+                    ['HeatWise System Schematic', 'https://opensea.io/item/base/0x76cf942273eb49a7ad9381008b1481c30028293b/2?os_ref=MRJohnson10']
+                ].forEach(([title, url]) => {
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.target = '_blank';
+                    link.rel = 'noopener';
+                    link.textContent = title;
+                    nftLinks.appendChild(link);
+                });
+                content.push(nftLinks);
+            }
+
             const btn = document.createElement('button');
             btn.className = 'btn copy-btn';
             btn.textContent = 'Copy';
@@ -331,7 +357,8 @@
                 setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
             });
 
-            div.append(h, img, code, btn);
+            content.push(btn);
+            div.append(...content);
             return div;
         }
 
