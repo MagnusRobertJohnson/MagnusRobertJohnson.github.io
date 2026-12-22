@@ -181,9 +181,10 @@
                     <p class="app-status">Web App</p>
                 </article>
                 <article class="app">
-                    <img class="app-logo" src="assets/heatwise-logo.png" alt="">
+                    <a id="heatwise-mobile-link" href="https://play.google.com/store/apps/details?id=com.heatwisehvac.heatwisemobile" target="_blank" rel="noopener" aria-label="Download HeatWise Mobile">
+                        <img class="app-logo" src="assets/heatwise-logo.png" alt="">
+                    </a>
                     <h3>HeatWise Mobile</h3>
-                    <p class="app-status">In development</p>
                 </article>
                 <article class="app">
                     <img class="app-logo" src="assets/shopref.jfif" alt="">
@@ -339,6 +340,13 @@
         })();
 
         document.getElementById('year').textContent = new Date().getFullYear();
+
+        const heatwiseMobileLink = document.getElementById('heatwise-mobile-link');
+        const isAppleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent)
+            || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        if (isAppleMobile) {
+            heatwiseMobileLink.href = 'https://apps.apple.com/us/app/heatwise-mobile/id6838094801';
+        }
 
         // The top-20 lists live in the /books folder; one book per line.
         const LISTS = [
